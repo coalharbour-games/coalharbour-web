@@ -54,16 +54,25 @@ Every push to `main` makes Cloudflare (Workers Builds) run the build and publish
 
 ### One-time Cloudflare setup
 
-1. Cloudflare dashboard → **Workers & Pages** → **Create** → import the repository
-   (GitLab or GitHub) `coalharbour-games/coalharbour-web`. The Worker's name must be
-   exactly the `name` in `wrangler.jsonc` (`coalharbour-web`).
+1. Cloudflare dashboard → **Workers & Pages** → **Create** → import the GitHub repository
+   `coalharbour-games/coalharbour-web`. The Worker's name must be exactly the `name` in
+   `wrangler.jsonc` (`coalharbour-web`).
 2. Build settings:
    - Build command: `pip install -r scripts/requirements.txt && python scripts/build.py`
    - Deploy command: `npx wrangler deploy`
-   - Root directory: `/`
-3. **Settings → Domains & Routes**: add `coalharbour.games` as a custom domain, once the
-   domain's DNS is on Cloudflare.
-4. Push a commit and watch it under **Deployments**.
+   - Preview command: `npx wrangler preview` (the default)
+   - Path: `/`
+   - Under **Advanced**, Cloudflare creates an API token for the builds by itself. Keep
+     it; it never goes into the repository or anywhere else.
+3. **Settings → Domains & Routes → Add → Custom domain**: `coalharbour.games`. The
+   domain's DNS must already be on Cloudflare and the zone must be Active.
+4. `www` is not added to the Worker; it only redirects to the root:
+   - **DNS → Records**: `CNAME` `www` → `coalharbour.games`, proxied (orange cloud).
+   - **Rules → Redirect Rules**: Request URL `*://www.coalharbour.games/*`, Target URL
+     `https://coalharbour.games/${2}`, status 301, Preserve query string on.
+     Cloudflare warns that the first `*` captures the protocol; that is intended,
+     `${1}` is not used.
+5. Push a commit and watch it under **Deployments**.
 
 The domain also carries the company e-mail (Google Workspace). When moving its DNS
 to Cloudflare, the MX, SPF, DKIM and DMARC records must be carried over exactly, or
