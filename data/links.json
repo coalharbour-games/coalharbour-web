@@ -1,0 +1,14 @@
+{
+  "_guide": [
+    "Links used across the website. Change only the text between the quotes on the right.",
+    "An empty value (\"\") hides everything that needs that link; fill it in and the next build shows it.",
+    "Every link must start with https:// (or mailto: for an e-mail address).",
+    "discord: the Arms Empire Discord. game: the Arms Empire website.",
+    "steam: the Arms Empire Steam page. Shows the Steam icon, the Wishlist button and the Valve trademark line.",
+    "press_kit: the Arms Empire press kit. Shows the Press kit links."
+  ],
+  "discord": "https://discord.gg/JwE9DXx87T",
+  "game": "https://armsempiregame.com/",
+  "steam": "",
+  "press_kit": ""
+}
