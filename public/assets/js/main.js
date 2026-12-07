@@ -372,6 +372,46 @@
     Array.prototype.forEach.call(els, function (el) { io.observe(el); });
   }
 
+  function initStickyNav() {
+    var bar = document.querySelector('.navwrap');
+    var root = document.documentElement;
+    var entries = [];
+    if (location.pathname === '/') {
+      Array.prototype.forEach.call(bar.querySelectorAll('a[href^="/#"]'), function (a) {
+        var section = document.getElementById(a.getAttribute('href').slice(2));
+        if (section && section.tagName !== 'HEADER') entries.push({ section: section, link: a });
+      });
+    }
+    var sections = [document.getElementById('top')];
+    entries.forEach(function (e) { if (sections.indexOf(e.section) < 0) sections.push(e.section); });
+    sections = sections.filter(Boolean).sort(function (a, b) {
+      return a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1;
+    });
+    var current;
+    var queued = false;
+    function update() {
+      queued = false;
+      var height = bar.offsetHeight;
+      root.style.setProperty('--bar-h', height + 'px');
+      // A section counts as current once its top passes a line a quarter down the screen, so short sections still get their turn.
+      var line = height + window.innerHeight / 4;
+      var active = null;
+      sections.forEach(function (s) { if (s.getBoundingClientRect().top <= line) active = s; });
+      if (active === current) return;
+      current = active;
+      entries.forEach(function (e) {
+        if (e.section === active) e.link.setAttribute('aria-current', 'location');
+        else e.link.removeAttribute('aria-current');
+      });
+    }
+    function queue() {
+      if (!queued) { queued = true; requestAnimationFrame(update); }
+    }
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+    update();
+  }
+
   function initMenu() {
     var toggle = document.querySelector('[data-menu-toggle]'), menu = document.getElementById('mnav');
     if (!toggle || !menu) return;
@@ -482,6 +522,7 @@
     fx.start();
   }
   initReveal();
+  initStickyNav();
   initMenu();
   initTug(fx);
   initBook();

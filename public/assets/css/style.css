@@ -15,6 +15,12 @@ body{margin:0;background:#EFE7D6}
 a{color:#1E1B17}
 a:hover{color:#8E1F17}
 .paper{background:#EFE7D6 url(/assets/img/paper.jpg) repeat}
+.navwrap{position:sticky;top:0;background:#EFE7D6 url(/assets/img/paper.jpg) repeat}
+/* --bar-h is the measured height of the sticky menu (main.js), so anchors stop below it. */
+section[id],header[id],#main{scroll-margin-top:var(--bar-h,91px)}
+.nlinks a{text-decoration:none}
+.nlinks a[aria-current]{color:#8E1F17;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:7px}
+.mnav a[aria-current]{color:#8E1F17}
 .cur{cursor:url(/assets/img/cursor.png) 2 18,auto;cursor:image-set(url(/assets/img/cursor.png) 1x,url(/assets/img/cursor@2x.png) 2x) 2 18,auto}
 .cur a,.cur button,.cur .ctry{cursor:url(/assets/img/cursor-hand.png) 2 18,pointer!important;cursor:image-set(url(/assets/img/cursor-hand.png) 1x,url(/assets/img/cursor-hand@2x.png) 2x) 2 18,pointer!important}
 .dk{font-family:'Sancreek','IM Fell English SC',serif;font-weight:400;margin:0;line-height:1;text-transform:uppercase}
@@ -103,7 +109,8 @@ to{transform:translateX(-18vw)}
 .burger.open span:nth-child(2){opacity:0}
 .burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 .mnav{display:none}
-@media (max-width:640px){.navbar{display:grid!important;grid-template-columns:44px 1fr 44px;padding:14px 16px!important}
+/* The links wrap to a second row below 920px; a two-row sticky menu would eat the screen, so the burger takes over from there. */
+@media (max-width:920px){.navbar{display:grid!important;grid-template-columns:44px 1fr 44px;padding:14px 16px!important}
 .nlinks{display:none!important}
 .burger,.nspace{display:block}
 .nlogo{justify-self:center;gap:10px!important}
