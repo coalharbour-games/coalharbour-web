@@ -27,13 +27,13 @@ as they are; if the build fails, its message names the file and line.
 ## How the page works
 
 The animations (the tug's smoke, the sea, the cursor, the angler fish, the book, the
-crew plates, the map bearing) are in `public/assets/js/main.js`. They switch off for
+crew plates, the map bearing, the coal wharf) are in `public/assets/js/main.js`. They switch off for
 visitors whose system asks for reduced motion. Without JavaScript every text is still
 readable.
 
 Fonts are open-source (SIL Open Font License) and served from
-`public/assets/fonts/`. The designer's heading font Docktrin is not licensed for web
-use, so headings use **Sancreek**, the closest free match.
+`public/assets/fonts/`. Headings use **Rye**, roughened by the ink mask
+`public/assets/img/ink-mask.png`.
 
 ## Preview on your computer
 
