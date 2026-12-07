@@ -9,13 +9,14 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from sitebuild import links, pages
+from sitebuild import links, pages, sitemap
 from sitebuild.common import PUBLIC, ROOT, BuildError, write_if_changed
 
 
 def build():
     site_links = links.load()
     changed = []
+    indexable = []
     for path in sorted(PUBLIC.rglob("*.html")):
         page = path.read_text(encoding="utf-8")
         page = pages.apply_partials(page)
@@ -23,6 +24,9 @@ def build():
         page = pages.finish(page)
         if write_if_changed(path, page):
             changed.append(path.relative_to(ROOT).as_posix())
+        indexable.append(page)
+    if sitemap.write(sitemap.addresses(indexable)):
+        changed.append(sitemap.PATH.relative_to(ROOT).as_posix())
     return changed
 
 

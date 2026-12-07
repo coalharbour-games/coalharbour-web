@@ -94,8 +94,10 @@ them off, or the privacy page is no longer accurate.
 
 ```
 public/                the website (Cloudflare serves this folder)
-  index.html           homepage
+  index.html           homepage; its <head> also tells Google the company name, logo and links
   privacy/  404.html
+  sitemap.xml          written by the build: every page with a canonical address
+  robots.txt           points search engines to the sitemap
   assets/              css, js, fonts (OFL, see fonts/README.txt), images
 data/links.json        links that can be switched on and off
 templates/partials/    menu, footer and effect layers shared by all pages
